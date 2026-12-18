@@ -220,7 +220,6 @@
 "Durchsucht die BIN anhand von Achsen-Headern und glatten 2D-Strukturen nach potentiellen Kennfeldern." = "Σαρώνει το BIN για πιθανούς χάρτες βάσει κεφαλίδων αξόνων και ομαλών δομών 2D.";
 "Auto" = "Αυτόματο";
 "Dieses Kennfeld hat nur eine Zeile oder Spalte." = "Αυτός ο χάρτης έχει μόνο μία γραμμή ή στήλη.";
-"Anwenden" = "Εφαρμογή";
 "XDF-Element bearbeiten …" = "Επεξεργασία στοιχείου XDF…";
 "„%@“ ist gesperrt." = "Το «%@» είναι κλειδωμένο.";
 "Kennfeld aus Auswahl …" = "Χάρτης από επιλογή …";
@@ -356,7 +355,6 @@
 "Neu laden" = "Ringarkim";
 "XDF exportieren / speichern unter …" = "Εξαγωγή / αποθήκευση XDF ως …";
 "Entropie" = "Εντροπία";
-"Deaktiviert" = "Απενεργοποιημένο";
 "Spalten:" = "Στήλες:";
 "Zwillinge suchen" = "Αναζήτηση διδύμων";
 "Heatmap-Farbpalette wählen" = "Επιλογή παλέτας χρωμάτων heatmap";
@@ -428,7 +426,6 @@
 "Ohne Korrektur speichern" = "Αποθήκευση χωρίς διόρθωση";
 "Begrenzt die %lld ausgewählten Zellen auf Min / Max (leer = unbegrenzt)." = "Περιορίζει τα %lld επιλεγμένα κελιά σε Ελάχ / Μέγ (κενό = απεριόριστο).";
 "Projekt konnte nicht gespeichert werden:\n%@" = "Δεν ήταν δυνατή η αποθήκευση του έργου:\n%@";
-"Export fehlgeschlagen:\n%@" = "Η εξαγωγή απέτυχε:\n%@";
 "Begrenzen (Clamp) …" = "Περιορισμός (Clamp) …";
 "1 Wert (%lld B) nach links schieben" = "Μετακίνηση 1 τιμής (%lld B) αριστερά";
 "Flächig (4 Ecken)" = "Επίπεδο (4 γωνίες)";
@@ -636,7 +633,6 @@
 "Nur Diffs" = "Μόνο διαφορές";
 "Nur Zeilen mit Unterschieden anzeigen" = "Εμφάνιση μόνο γραμμών με διαφορές";
 "Identisch" = "Ίδιο";
-"Bearbeiten …" = "Επεξεργασία …";
 "Direkt bearbeiten (%lld Werte)" = "Άμεση επεξεργασία (%lld τιμές)";
 "Ausgewählte Werte um 1 verringern" = "Μείωση επιλεγμένων τιμών κατά 1";
 "Ausgewählte Werte um 1 erhöhen" = "Αύξηση επιλεγμένων τιμών κατά 1";

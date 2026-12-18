@@ -220,7 +220,6 @@
 "Durchsucht die BIN anhand von Achsen-Headern und glatten 2D-Strukturen nach potentiellen Kennfeldern." = "Kërkon në BIN për harta të mundshme bazuar në kokat e boshteve dhe strukturat e lëmuara 2D.";
 "Auto" = "Automatik";
 "Dieses Kennfeld hat nur eine Zeile oder Spalte." = "Kjo hartë ka vetëm një rresht ose një kolonë.";
-"Anwenden" = "Zbato";
 "XDF-Element bearbeiten …" = "Përpuno elementin XDF…";
 "„%@“ ist gesperrt." = "„%@“ është i kyçur.";
 "Kennfeld aus Auswahl …" = "Hartë nga përzgjedhja …";
@@ -356,7 +355,6 @@
 "Neu laden" = "Ringarko";
 "XDF exportieren / speichern unter …" = "Eksporto / ruaj XDF si …";
 "Entropie" = "Entropia";
-"Deaktiviert" = "Çaktivizuar";
 "Spalten:" = "Kolonat:";
 "Zwillinge suchen" = "Kërko binjakë";
 "Heatmap-Farbpalette wählen" = "Zgjidh paletën e ngjyrave Heatmap";
@@ -428,7 +426,6 @@
 "Ohne Korrektur speichern" = "Ruaj pa korrigjim";
 "Begrenzt die %lld ausgewählten Zellen auf Min / Max (leer = unbegrenzt)." = "Kufizon %lld qelizat e përzgjedhura në Min / Max (bosh = pa kufi).";
 "Projekt konnte nicht gespeichert werden:\n%@" = "Projekti nuk mund të ruhej:\n%@";
-"Export fehlgeschlagen:\n%@" = "Eksportimi dështoi:\n%@";
 "Begrenzen (Clamp) …" = "Kufizo (Clamp) …";
 "1 Wert (%lld B) nach links schieben" = "Zhvendos 1 vlerë (%lld B) majtas";
 "Flächig (4 Ecken)" = "Sipërfaqe (4 qoshe)";
@@ -636,7 +633,6 @@
 "Nur Diffs" = "Vetëm diff";
 "Nur Zeilen mit Unterschieden anzeigen" = "Shfaq vetëm rreshtat me ndryshime";
 "Identisch" = "Identik";
-"Bearbeiten …" = "Redakto …";
 "Direkt bearbeiten (%lld Werte)" = "Redaktim i drejtpërdrejtë (%lld vlera)";
 "Ausgewählte Werte um 1 verringern" = "Zvogëlo vlerat e zgjedhura me 1";
 "Ausgewählte Werte um 1 erhöhen" = "Rrit vlerat e zgjedhura me 1";

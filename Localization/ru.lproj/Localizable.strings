@@ -220,7 +220,6 @@
 "Durchsucht die BIN anhand von Achsen-Headern und glatten 2D-Strukturen nach potentiellen Kennfeldern." = "Ищет в BIN потенциальные карты по заголовкам осей и гладким 2D-структурам.";
 "Auto" = "Авто";
 "Dieses Kennfeld hat nur eine Zeile oder Spalte." = "Эта карта содержит только одну строку или столбец.";
-"Anwenden" = "Применить";
 "XDF-Element bearbeiten …" = "Редактировать элемент XDF …";
 "„%@“ ist gesperrt." = "«%@» заблокирована.";
 "Kennfeld aus Auswahl …" = "Карта из выделения …";
@@ -356,7 +355,6 @@
 "Neu laden" = "Перезагрузить";
 "XDF exportieren / speichern unter …" = "Экспортировать / сохранить XDF как …";
 "Entropie" = "Энтропия";
-"Deaktiviert" = "Отключено";
 "Spalten:" = "Столбцы:";
 "Zwillinge suchen" = "Найти двойники";
 "Heatmap-Farbpalette wählen" = "Выбрать палитру тепловой карты";
@@ -428,7 +426,6 @@
 "Ohne Korrektur speichern" = "Сохранить без исправления";
 "Begrenzt die %lld ausgewählten Zellen auf Min / Max (leer = unbegrenzt)." = "Ограничивает выбранные ячейки (%lld) по мин./макс. (пусто = без ограничений).";
 "Projekt konnte nicht gespeichert werden:\n%@" = "Не удалось сохранить проект:\n%@";
-"Export fehlgeschlagen:\n%@" = "Не удалось экспортировать:\n%@";
 "Begrenzen (Clamp) …" = "Ограничить (Clamp) …";
 "1 Wert (%lld B) nach links schieben" = "Сдвинуть 1 значение (%lld Б) влево";
 "Flächig (4 Ecken)" = "Плоскость (4 угла)";
@@ -636,7 +633,6 @@
 "Nur Diffs" = "Только diff";
 "Nur Zeilen mit Unterschieden anzeigen" = "Показывать только строки с различиями";
 "Identisch" = "Совпадает";
-"Bearbeiten …" = "Изменить …";
 "Direkt bearbeiten (%lld Werte)" = "Прямое редактирование (%lld знач.)";
 "Ausgewählte Werte um 1 verringern" = "Уменьшить выбранные значения на 1";
 "Ausgewählte Werte um 1 erhöhen" = "Увеличить выбранные значения на 1";

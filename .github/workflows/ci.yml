@@ -1,0 +1,318 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        default: ci
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CI_MODE: ${{ inputs.mode || 'ci' }}
+  RUST_VERSION: '1.100.0'
+
+jobs:
+  hygiene:
+    name: Repository and workflow checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      docs_only: ${{ steps.scope.outputs.docs_only }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - id: scope
+        name: Determine what needs to run
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: python3 scripts/ci/validate-repository.py --scope "$BASE" >> "$GITHUB_OUTPUT"
+      - run: python3 scripts/ci/validate-repository.py
+      - name: Install workflow and shell validators
+        run: |
+          curl --fail --silent --show-error --location https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o "$RUNNER_TEMP/actionlint.tar.gz"
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP" actionlint
+          sudo apt-get install -y zsh shellcheck
+      - name: Validate workflows and scripts
+        run: |
+          "$RUNNER_TEMP/actionlint" -color
+          shellcheck scripts/release-local.sh scripts/tdd.sh scripts/ci/*.sh
+          zsh -n build_app.sh
+          zsh -n scripts/notarize.sh
+
+  localization:
+    name: Localization
+    needs: hygiene
+    if: needs.hygiene.outputs.docs_only == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: python3 scripts/ci/validate-localization.py
+      - run: node scripts/build-locales.mjs && git diff --exit-code --stat -- web/apps/studio/src/lib/locales.json
+
+  web:
+    name: Web types, tests and production build
+    needs: hygiene
+    if: needs.hygiene.outputs.docs_only == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: ${{ env.CI_MODE == 'ci' && 'npm' || '' }}
+          package-manager-cache: false
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: bash ../scripts/ci/test-web.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: web-build
+          path: web/apps/studio/dist
+          if-no-files-found: error
+          retention-days: 7
+
+  browser:
+    name: Browser smoke tests
+    needs: web
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: web-build
+          path: web/apps/studio/dist
+      - run: npm ci
+      - name: Test Chromium (plus Firefox and WebKit nightly)
+        run: |
+          browsers=(chromium)
+          if [[ "$CI_MODE" == nightly ]]; then browsers+=(firefox webkit); fi
+          npm exec --workspace=@mactuner/studio -- playwright install --with-deps "${browsers[@]}"
+          for browser in "${browsers[@]}"; do
+            npm run test:browser --workspace=@mactuner/studio -- --project="$browser"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: browser-diagnostics
+          path: |
+            web/apps/studio/playwright-report/
+            web/apps/studio/test-results/
+          retention-days: 7
+
+  swift_core:
+    name: Fast Swift engine tests
+    needs: hygiene
+    if: needs.hygiene.outputs.docs_only == 'false'
+    runs-on: macos-26
+    timeout-minutes: 12
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.5.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: ./scripts/tdd.sh
+
+  macos:
+    name: macOS universal app, self-tests and Swift regressions
+    needs: hygiene
+    if: needs.hygiene.outputs.docs_only == 'false'
+    runs-on: macos-26
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.5.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: env.CI_MODE == 'ci'
+        with:
+          path: .build
+          key: macos-26-${{ runner.arch }}-xcode-26.5-swift-${{ hashFiles('Package.swift', 'Sources/**/*.swift', 'Tests/**/*.swift') }}
+      - name: Build and verify MacTuner.app
+        shell: bash
+        run: bash scripts/ci/test-swift.sh 2>&1 | tee "$RUNNER_TEMP/swift-validation.log"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: macos-diagnostics
+          path: ${{ runner.temp }}/swift-validation.log
+          retention-days: 7
+      - name: Archive verified app
+        if: env.CI_MODE == 'release'
+        run: ditto -c -k --keepParent build/MacTuner.app "$RUNNER_TEMP/MacTuner-macOS.zip"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: env.CI_MODE == 'release'
+        with:
+          name: mactuner-macos
+          path: ${{ runner.temp }}/MacTuner-macOS.zip
+          if-no-files-found: error
+
+  ipad:
+    name: iPad Simulator build
+    needs: hygiene
+    if: needs.hygiene.outputs.docs_only == 'false'
+    runs-on: macos-26
+    timeout-minutes: 12
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.5.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install XcodeGen
+        run: |
+          curl --fail --silent --show-error --location https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip -o "$RUNNER_TEMP/xcodegen.zip"
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
+      - name: Generate and build the simulator project
+        run: |
+          xcodegen generate --spec iPad/project.yml --project iPad
+          xcodebuild -project iPad/MacTunerPad.xcodeproj -scheme MacTunerPad \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+
+  desktop:
+    name: Tauri ${{ matrix.platform }}
+    needs: [hygiene, web]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Linux
+            runner: ubuntu-24.04
+            bundles: deb
+          - platform: Windows
+            runner: windows-2025
+            bundles: nsis
+    defaults:
+      run:
+        shell: bash
+        working-directory: web/apps/studio
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: web-build
+          path: web/apps/studio/dist
+      - run: npm ci
+        working-directory: web
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libayatana-appindicator3-dev librsvg2-dev
+      - name: Select Rust toolchain
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --component rustfmt --component clippy
+          rustup override set "$RUST_VERSION"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: env.CI_MODE == 'ci'
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/registry/src
+            web/apps/studio/src-tauri/target
+          key: tauri-${{ matrix.runner }}-${{ runner.arch }}-${{ env.RUST_VERSION }}-${{ hashFiles('web/apps/studio/src-tauri/Cargo.lock') }}
+      - name: Format, lint and test Rust
+        if: runner.os == 'Linux'
+        working-directory: web/apps/studio/src-tauri
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+      - name: Build Tauri application
+        env:
+          BUNDLE_FORMAT: ${{ matrix.bundles }}
+        run: |
+          # Use the exact frontend that passed the web job. Signing is handled by the release script.
+          config=src-tauri/tauri.ci.json
+          if [[ "$CI_MODE" == release ]]; then
+            npm run tauri:build -- --ci --no-sign --config "$config" --bundles "$BUNDLE_FORMAT" -- --locked
+          else
+            npm run tauri:build -- --ci --config "$config" --no-bundle -- --locked
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: env.CI_MODE == 'release'
+        with:
+          name: mactuner-tauri-${{ matrix.platform }}
+          path: web/apps/studio/src-tauri/target/release/bundle/${{ matrix.bundles }}/
+          if-no-files-found: error
+
+  gate:
+    name: All checks passed
+    if: always()
+    needs: [hygiene, localization, web, browser, swift_core, macos, ipad, desktop]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Require successful results for the selected checks
+        env:
+          JOB_RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+
+          jobs = json.loads(os.environ['JOB_RESULTS'])
+          scope = jobs['hygiene']['outputs'].get('docs_only')
+          errors = []
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              print(f'Scope: {"documentation only" if scope == "true" else "full validation"}\n', file=summary)
+              print('| Job | Expected | Actual |\n| --- | --- | --- |', file=summary)
+              for name, job in jobs.items():
+                  expected = 'skipped' if scope == 'true' and name != 'hygiene' else 'success'
+                  actual = job['result']
+                  print(f'| {name} | {expected} | {actual} |', file=summary)
+                  if actual != expected:
+                      errors.append(f'{name}: expected {expected}, got {actual}')
+          if scope not in ('true', 'false'):
+              errors.append('Repository checks did not report scope')
+          if errors:
+              raise SystemExit('\n'.join(errors))
+          PY

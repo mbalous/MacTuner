@@ -220,7 +220,6 @@
 "Durchsucht die BIN anhand von Achsen-Headern und glatten 2D-Strukturen nach potentiellen Kennfeldern." = "Tengelyfejlécek és sima 2D szerkezetek alapján átvizsgálja a BIN-t lehetséges térképek után.";
 "Auto" = "Automatikus";
 "Dieses Kennfeld hat nur eine Zeile oder Spalte." = "Ennek a térképnek csak egy sora vagy oszlopa van.";
-"Anwenden" = "Alkalmazás";
 "XDF-Element bearbeiten …" = "XDF-elem szerkesztése …";
 "„%@“ ist gesperrt." = "A(z) „%@” zárolva van.";
 "Kennfeld aus Auswahl …" = "Térkép a kijelölésből…";
@@ -356,7 +355,6 @@
 "Neu laden" = "Újratöltés";
 "XDF exportieren / speichern unter …" = "XDF exportálása / mentése másként …";
 "Entropie" = "Entrópia";
-"Deaktiviert" = "Letiltva";
 "Spalten:" = "Oszlopok:";
 "Zwillinge suchen" = "Ikrek keresése";
 "Heatmap-Farbpalette wählen" = "Hőtérkép színpalettájának kiválasztása";
@@ -428,7 +426,6 @@
 "Ohne Korrektur speichern" = "Mentés javítás nélkül";
 "Begrenzt die %lld ausgewählten Zellen auf Min / Max (leer = unbegrenzt)." = "A(z) %lld kijelölt cellát korlátozza min./max. értékre (üres = korlátlan).";
 "Projekt konnte nicht gespeichert werden:\n%@" = "A projekt mentése sikertelen:\n%@";
-"Export fehlgeschlagen:\n%@" = "Az exportálás sikertelen:\n%@";
 "Begrenzen (Clamp) …" = "Korlátozás (Clamp)…";
 "1 Wert (%lld B) nach links schieben" = "1 érték (%lld B) eltolása balra";
 "Flächig (4 Ecken)" = "Felületen (4 sarok)";
@@ -636,7 +633,6 @@
 "Nur Diffs" = "Csak eltérések";
 "Nur Zeilen mit Unterschieden anzeigen" = "Csak az eltéréseket tartalmazó sorok megjelenítése";
 "Identisch" = "Azonos";
-"Bearbeiten …" = "Szerkesztés …";
 "Direkt bearbeiten (%lld Werte)" = "Közvetlen szerkesztés (%lld érték)";
 "Ausgewählte Werte um 1 verringern" = "Kijelölt értékek csökkentése 1-gyel";
 "Ausgewählte Werte um 1 erhöhen" = "Kijelölt értékek növelése 1-gyel";

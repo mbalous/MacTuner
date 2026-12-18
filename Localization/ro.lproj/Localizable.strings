@@ -220,7 +220,6 @@
 "Durchsucht die BIN anhand von Achsen-Headern und glatten 2D-Strukturen nach potentiellen Kennfeldern." = "Caută în BIN potențiale hărți pe baza antetelor de axe și a structurilor 2D netede.";
 "Auto" = "Automat";
 "Dieses Kennfeld hat nur eine Zeile oder Spalte." = "Această hartă are un singur rând sau o singură coloană.";
-"Anwenden" = "Aplică";
 "XDF-Element bearbeiten …" = "Editează elementul XDF …";
 "„%@“ ist gesperrt." = "„%@” este blocat.";
 "Kennfeld aus Auswahl …" = "Hartă din selecție…";
@@ -356,7 +355,6 @@
 "Neu laden" = "Reîncarcă";
 "XDF exportieren / speichern unter …" = "Exportă / salvează XDF ca …";
 "Entropie" = "Entropie";
-"Deaktiviert" = "Dezactivat";
 "Spalten:" = "Coloane:";
 "Zwillinge suchen" = "Caută gemene";
 "Heatmap-Farbpalette wählen" = "Alege paleta de culori Heatmap";
@@ -428,7 +426,6 @@
 "Ohne Korrektur speichern" = "Salvează fără corecție";
 "Begrenzt die %lld ausgewählten Zellen auf Min / Max (leer = unbegrenzt)." = "Limitează cele %lld celule selectate la Min / Max (gol = nelimitat).";
 "Projekt konnte nicht gespeichert werden:\n%@" = "Proiectul nu a putut fi salvat:\n%@";
-"Export fehlgeschlagen:\n%@" = "Exportul a eșuat:\n%@";
 "Begrenzen (Clamp) …" = "Limitează (Clamp)…";
 "1 Wert (%lld B) nach links schieben" = "Deplasează 1 valoare (%lld B) la stânga";
 "Flächig (4 Ecken)" = "Pe suprafață (4 colțuri)";
@@ -636,7 +633,6 @@
 "Nur Diffs" = "Doar diferențe";
 "Nur Zeilen mit Unterschieden anzeigen" = "Afișează doar rândurile cu diferențe";
 "Identisch" = "Identic";
-"Bearbeiten …" = "Editează …";
 "Direkt bearbeiten (%lld Werte)" = "Editare directă (%lld valori)";
 "Ausgewählte Werte um 1 verringern" = "Scade valorile selectate cu 1";
 "Ausgewählte Werte um 1 erhöhen" = "Crește valorile selectate cu 1";

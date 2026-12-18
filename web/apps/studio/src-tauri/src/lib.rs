@@ -7,7 +7,8 @@ pub fn run() {
         .plugin(tauri_plugin_process::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .setup(|app| {
-            let check_updates = MenuItemBuilder::with_id("check-updates", "Check for Updates…").build(app)?;
+            let check_updates =
+                MenuItemBuilder::with_id("check-updates", "Check for Updates…").build(app)?;
             let app_menu = SubmenuBuilder::new(app, "MacTuner")
                 .about(None)
                 .separator()
@@ -22,9 +23,10 @@ pub fn run() {
                 .quit()
                 .build()?;
 
-            let open_file = MenuItemBuilder::with_id("open-file", "Open BIN / XDF / A2L / OLS / Project…")
-                .accelerator("CmdOrCtrl+O")
-                .build(app)?;
+            let open_file =
+                MenuItemBuilder::with_id("open-file", "Open BIN / XDF / A2L / OLS / Project…")
+                    .accelerator("CmdOrCtrl+O")
+                    .build(app)?;
             let open_compare = MenuItemBuilder::with_id("open-compare", "Open Comparison BIN…")
                 .accelerator("CmdOrCtrl+Shift+O")
                 .build(app)?;
@@ -34,7 +36,8 @@ pub fn run() {
             let export_bin = MenuItemBuilder::with_id("export-bin", "Export BIN…")
                 .accelerator("CmdOrCtrl+S")
                 .build(app)?;
-            let export_xdf = MenuItemBuilder::with_id("export-xdf", "Export XDF Definition…").build(app)?;
+            let export_xdf =
+                MenuItemBuilder::with_id("export-xdf", "Export XDF Definition…").build(app)?;
             let print_report = MenuItemBuilder::with_id("print-report", "Print / Save PDF…")
                 .accelerator("CmdOrCtrl+P")
                 .build(app)?;
@@ -87,9 +90,10 @@ pub fn run() {
             let view_flash = MenuItemBuilder::with_id("view-flash", "Flash Preflight & Checksums")
                 .accelerator("Alt+CmdOrCtrl+5")
                 .build(app)?;
-            let toggle_bottom_drawer = MenuItemBuilder::with_id("toggle-bottom-drawer", "Toggle Bottom Drawer")
-                .accelerator("Shift+CmdOrCtrl+Y")
-                .build(app)?;
+            let toggle_bottom_drawer =
+                MenuItemBuilder::with_id("toggle-bottom-drawer", "Toggle Bottom Drawer")
+                    .accelerator("Shift+CmdOrCtrl+Y")
+                    .build(app)?;
             let toggle_inspector = MenuItemBuilder::with_id("toggle-inspector", "Toggle Inspector")
                 .accelerator("Alt+CmdOrCtrl+I")
                 .build(app)?;
@@ -114,14 +118,17 @@ pub fn run() {
                 .build()?;
 
             let fix_cs = MenuItemBuilder::with_id("fix-checksums", "Fix Checksums").build(app)?;
-            let swap_bins = MenuItemBuilder::with_id("swap-bins", "Swap Active & Comparison BIN").build(app)?;
-            let toggle_favorite = MenuItemBuilder::with_id("toggle-favorite", "Toggle Favorite").build(app)?;
+            let swap_bins =
+                MenuItemBuilder::with_id("swap-bins", "Swap Active & Comparison BIN").build(app)?;
+            let toggle_favorite =
+                MenuItemBuilder::with_id("toggle-favorite", "Toggle Favorite").build(app)?;
             let next_changed_map = MenuItemBuilder::with_id("next-changed-map", "Next Changed Map")
                 .accelerator("Alt+CmdOrCtrl+Down")
                 .build(app)?;
-            let prev_changed_map = MenuItemBuilder::with_id("prev-changed-map", "Previous Changed Map")
-                .accelerator("Alt+CmdOrCtrl+Up")
-                .build(app)?;
+            let prev_changed_map =
+                MenuItemBuilder::with_id("prev-changed-map", "Previous Changed Map")
+                    .accelerator("Alt+CmdOrCtrl+Up")
+                    .build(app)?;
             let tools_menu = SubmenuBuilder::new(app, "Tools")
                 .item(&fix_cs)
                 .item(&swap_bins)
@@ -139,7 +146,14 @@ pub fn run() {
                 .build()?;
 
             let menu = MenuBuilder::new(app)
-                .items(&[&app_menu, &file_menu, &edit_menu, &view_menu, &tools_menu, &window_menu])
+                .items(&[
+                    &app_menu,
+                    &file_menu,
+                    &edit_menu,
+                    &view_menu,
+                    &tools_menu,
+                    &window_menu,
+                ])
                 .build()?;
 
             app.set_menu(menu)?;

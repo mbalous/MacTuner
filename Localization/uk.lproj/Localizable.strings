@@ -220,7 +220,6 @@
 "Durchsucht die BIN anhand von Achsen-Headern und glatten 2D-Strukturen nach potentiellen Kennfeldern." = "Шукає в BIN потенційні карти за заголовками осей і плавними 2D-структурами.";
 "Auto" = "Авто";
 "Dieses Kennfeld hat nur eine Zeile oder Spalte." = "Ця карта має лише один рядок або стовпець.";
-"Anwenden" = "Застосувати";
 "XDF-Element bearbeiten …" = "Редагувати елемент XDF …";
 "„%@“ ist gesperrt." = "«%@» заблоковано.";
 "Kennfeld aus Auswahl …" = "Карта з вибраного …";
@@ -356,7 +355,6 @@
 "Neu laden" = "Перезавантажити";
 "XDF exportieren / speichern unter …" = "Експортувати / зберегти XDF як …";
 "Entropie" = "Ентропія";
-"Deaktiviert" = "Вимкнено";
 "Spalten:" = "Стовпці:";
 "Zwillinge suchen" = "Знайти двійники";
 "Heatmap-Farbpalette wählen" = "Вибрати палітру теплокарти";
@@ -428,7 +426,6 @@
 "Ohne Korrektur speichern" = "Зберегти без виправлення";
 "Begrenzt die %lld ausgewählten Zellen auf Min / Max (leer = unbegrenzt)." = "Обмежує %lld вибраних комірок до Мін / Макс (порожньо = без обмежень).";
 "Projekt konnte nicht gespeichert werden:\n%@" = "Не вдалося зберегти проєкт:\n%@";
-"Export fehlgeschlagen:\n%@" = "Не вдалося експортувати:\n%@";
 "Begrenzen (Clamp) …" = "Обмежити (Clamp) …";
 "1 Wert (%lld B) nach links schieben" = "Зсунути 1 значення (%lld Б) ліворуч";
 "Flächig (4 Ecken)" = "Площинно (4 кути)";
@@ -636,7 +633,6 @@
 "Nur Diffs" = "Лише diff";
 "Nur Zeilen mit Unterschieden anzeigen" = "Показувати лише рядки з відмінностями";
 "Identisch" = "Збігається";
-"Bearbeiten …" = "Редагувати …";
 "Direkt bearbeiten (%lld Werte)" = "Пряме редагування (%lld знач.)";
 "Ausgewählte Werte um 1 verringern" = "Зменшити вибрані значення на 1";
 "Ausgewählte Werte um 1 erhöhen" = "Збільшити вибрані значення на 1";

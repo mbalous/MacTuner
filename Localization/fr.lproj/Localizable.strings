@@ -220,7 +220,6 @@
 "Durchsucht die BIN anhand von Achsen-Headern und glatten 2D-Strukturen nach potentiellen Kennfeldern." = "Recherche des cartographies potentielles dans le BIN à partir des en-têtes d’axes et des structures 2D lisses.";
 "Auto" = "Auto";
 "Dieses Kennfeld hat nur eine Zeile oder Spalte." = "Cette cartographie n’a qu’une seule ligne ou colonne.";
-"Anwenden" = "Appliquer";
 "XDF-Element bearbeiten …" = "Modifier l’élément XDF…";
 "„%@“ ist gesperrt." = "« %@ » est verrouillé.";
 "Kennfeld aus Auswahl …" = "Cartographie depuis la sélection…";
@@ -356,7 +355,6 @@
 "Neu laden" = "Recharger";
 "XDF exportieren / speichern unter …" = "Exporter / Enregistrer le XDF sous…";
 "Entropie" = "Entropie";
-"Deaktiviert" = "Désactivé";
 "Spalten:" = "Colonnes :";
 "Zwillinge suchen" = "Rechercher des jumelles";
 "Heatmap-Farbpalette wählen" = "Choisir la palette de la carte thermique";
@@ -428,7 +426,6 @@
 "Ohne Korrektur speichern" = "Enregistrer sans correction";
 "Begrenzt die %lld ausgewählten Zellen auf Min / Max (leer = unbegrenzt)." = "Limite les %lld cellules sélectionnées entre Min et Max (vide = illimité).";
 "Projekt konnte nicht gespeichert werden:\n%@" = "Impossible d’enregistrer le projet :\n%@";
-"Export fehlgeschlagen:\n%@" = "Échec de l’exportation :\n%@";
 "Begrenzen (Clamp) …" = "Limiter (Clamp)…";
 "1 Wert (%lld B) nach links schieben" = "Décaler de 1 valeur (%lld o) vers la gauche";
 "Flächig (4 Ecken)" = "Planaire (4 coins)";
@@ -636,7 +633,6 @@
 "Nur Diffs" = "Diffs seuls";
 "Nur Zeilen mit Unterschieden anzeigen" = "Afficher uniquement les lignes contenant des différences";
 "Identisch" = "Identique";
-"Bearbeiten …" = "Modifier …";
 "Direkt bearbeiten (%lld Werte)" = "Édition directe (%lld valeurs)";
 "Ausgewählte Werte um 1 verringern" = "Diminuer les valeurs sélectionnées de 1";
 "Ausgewählte Werte um 1 erhöhen" = "Augmenter les valeurs sélectionnées de 1";

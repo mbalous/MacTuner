@@ -220,7 +220,6 @@
 "Durchsucht die BIN anhand von Achsen-Headern und glatten 2D-Strukturen nach potentiellen Kennfeldern." = "Olası haritalar için BIN dosyasını eksen başlıklarına ve düzgün 2D yapılara göre tarar.";
 "Auto" = "Otomatik";
 "Dieses Kennfeld hat nur eine Zeile oder Spalte." = "Bu haritada yalnızca bir satır veya sütun var.";
-"Anwenden" = "Uygula";
 "XDF-Element bearbeiten …" = "XDF Öğesini Düzenle…";
 "„%@“ ist gesperrt." = "“%@” kilitli.";
 "Kennfeld aus Auswahl …" = "Seçimden harita …";
@@ -356,7 +355,6 @@
 "Neu laden" = "Yeniden Yükle";
 "XDF exportieren / speichern unter …" = "XDF'i Dışa Aktar / Şu Adla Kaydet …";
 "Entropie" = "Entropi";
-"Deaktiviert" = "Devre dışı";
 "Spalten:" = "Sütunlar:";
 "Zwillinge suchen" = "İkizleri ara";
 "Heatmap-Farbpalette wählen" = "Isı haritası renk paletini seç";
@@ -428,7 +426,6 @@
 "Ohne Korrektur speichern" = "Düzeltmeden Kaydet";
 "Begrenzt die %lld ausgewählten Zellen auf Min / Max (leer = unbegrenzt)." = "Seçili %lld hücreyi Min / Maks ile sınırlar (boş = sınırsız).";
 "Projekt konnte nicht gespeichert werden:\n%@" = "Proje kaydedilemedi:\n%@";
-"Export fehlgeschlagen:\n%@" = "Dışa aktarma başarısız:\n%@";
 "Begrenzen (Clamp) …" = "Sınırla (Clamp) …";
 "1 Wert (%lld B) nach links schieben" = "1 değer (%lld B) sola kaydır";
 "Flächig (4 Ecken)" = "Düzlemsel (4 köşe)";
@@ -636,7 +633,6 @@
 "Nur Diffs" = "Sadece Farklar";
 "Nur Zeilen mit Unterschieden anzeigen" = "Yalnızca fark içeren satırları göster";
 "Identisch" = "Aynı";
-"Bearbeiten …" = "Düzenle …";
 "Direkt bearbeiten (%lld Werte)" = "Doğrudan Düzenle (%lld değer)";
 "Ausgewählte Werte um 1 verringern" = "Seçili değerleri 1 azalt";
 "Ausgewählte Werte um 1 erhöhen" = "Seçili değerleri 1 artır";

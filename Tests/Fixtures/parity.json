@@ -1,0 +1,23 @@
+{
+  "codec": [
+    { "name": "u8 upper bound", "bits": 8, "signed": false, "lsbFirst": false, "isFloat": false, "raw": 255, "bytes": [255] },
+    { "name": "s8 lower bound", "bits": 8, "signed": true, "lsbFirst": false, "isFloat": false, "raw": -128, "bytes": [128] },
+    { "name": "s16 little endian", "bits": 16, "signed": true, "lsbFirst": true, "isFloat": false, "raw": -32767, "bytes": [1, 128] },
+    { "name": "u16 big endian", "bits": 16, "signed": false, "lsbFirst": false, "isFloat": false, "raw": 65281, "bytes": [255, 1] },
+    { "name": "u32 upper bound", "bits": 32, "signed": false, "lsbFirst": false, "isFloat": false, "raw": 4294967295, "bytes": [255, 255, 255, 255] },
+    { "name": "s32 little endian", "bits": 32, "signed": true, "lsbFirst": true, "isFloat": false, "raw": -2147483647, "bytes": [1, 0, 0, 128] },
+    { "name": "f32 big endian", "bits": 32, "signed": true, "lsbFirst": false, "isFloat": true, "raw": -2.25, "bytes": [192, 16, 0, 0] },
+    { "name": "f64 little endian", "bits": 64, "signed": true, "lsbFirst": true, "isFloat": true, "raw": 0.5, "bytes": [0, 0, 0, 0, 0, 0, 224, 63] }
+  ],
+  "expression": { "equation": "X * 0.75 - 48", "raw": 100, "value": 27 },
+  "interpolation": { "axis": [0, 1, 3, 8], "values": [0, 5, 15, 40] },
+  "crc32": { "input": "123456789", "expected": 3421780262 },
+  "xdf": {
+    "itemCount": 8,
+    "regionSize": 1024,
+    "title": "Boost Target (16-bit Big-Endian Column-Major)",
+    "row": 1,
+    "column": 2,
+    "offset": 142
+  }
+}

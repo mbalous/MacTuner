@@ -5,6 +5,7 @@ let package = Package(
     name: "MacTuner",
     platforms: [.macOS(.v14)],
     targets: [
-        .executableTarget(name: "MacTuner", path: "Sources/MacTuner")
+        .executableTarget(name: "MacTuner", path: "Sources/MacTuner"),
+        .testTarget(name: "MacTunerTests", dependencies: ["MacTuner"], path: "Tests/Regression")
     ]
 )

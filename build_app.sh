@@ -18,11 +18,17 @@ BIN_DIR=$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)
 
 XDF=${MACTUNER_XDF:-}
 BIN=${MACTUNER_BIN:-}
-if [[ -f $XDF && -f $BIN ]]; then
-  "$BIN_DIR/MacTuner" --check "$XDF" "$BIN" | head -2
-  tmp=$(mktemp -t mactuner); "$BIN_DIR/MacTuner" --edit-test "$XDF" "$BIN" "$tmp" | tail -1; rm -f "$tmp"
-  CMP=${MACTUNER_CMP:-}
-  if [[ -f $CMP ]]; then "$BIN_DIR/MacTuner" --changes "$XDF" "$CMP" "$BIN" | tail -1; fi
+CMP=${MACTUNER_CMP:-}
+if [[ -n $XDF || -n $BIN || -n $CMP ]]; then
+  if [[ ! -f $XDF || ! -f $BIN || ( -n $CMP && ! -f $CMP ) ]]; then
+    echo 'Self-test input missing: check MACTUNER_XDF, MACTUNER_BIN and MACTUNER_CMP' >&2
+    exit 2
+  fi
+  tmp=$(mktemp -t mactuner)
+  trap 'rm -f "$tmp"' EXIT
+  "$BIN_DIR/MacTuner" --check "$XDF" "$BIN"
+  "$BIN_DIR/MacTuner" --edit-test "$XDF" "$BIN" "$tmp"
+  if [[ -n $CMP ]]; then "$BIN_DIR/MacTuner" --changes "$XDF" "$CMP" "$BIN"; fi
 else
   echo "Selbsttest übersprungen (MACTUNER_XDF / MACTUNER_BIN setzen)"
 fi

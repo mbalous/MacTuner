@@ -220,7 +220,6 @@
 "Durchsucht die BIN anhand von Achsen-Headern und glatten 2D-Strukturen nach potentiellen Kennfeldern." = "Söker igenom BIN efter potentiella kartor baserat på axelhuvuden och jämna 2D-strukturer.";
 "Auto" = "Auto";
 "Dieses Kennfeld hat nur eine Zeile oder Spalte." = "Denna karta har bara en rad eller kolumn.";
-"Anwenden" = "Tillämpa";
 "XDF-Element bearbeiten …" = "Redigera XDF-objekt…";
 "„%@“ ist gesperrt." = "”%@” är låst.";
 "Kennfeld aus Auswahl …" = "Karta från markering…";
@@ -356,7 +355,6 @@
 "Neu laden" = "Ladda om";
 "XDF exportieren / speichern unter …" = "Exportera / spara XDF som…";
 "Entropie" = "Entropi";
-"Deaktiviert" = "Inaktiverad";
 "Spalten:" = "Kolumner:";
 "Zwillinge suchen" = "Sök tvillingar";
 "Heatmap-Farbpalette wählen" = "Välj färgpalett för värmekarta";
@@ -428,7 +426,6 @@
 "Ohne Korrektur speichern" = "Spara utan korrigering";
 "Begrenzt die %lld ausgewählten Zellen auf Min / Max (leer = unbegrenzt)." = "Begränsar de %lld markerade cellerna till min/max (tomt = obegränsat).";
 "Projekt konnte nicht gespeichert werden:\n%@" = "Projektet kunde inte sparas:\n%@";
-"Export fehlgeschlagen:\n%@" = "Det gick inte att exportera:\n%@";
 "Begrenzen (Clamp) …" = "Begränsa (Clamp)…";
 "1 Wert (%lld B) nach links schieben" = "Skjut 1 värde (%lld B) åt vänster";
 "Flächig (4 Ecken)" = "Över ytan (4 hörn)";
@@ -636,7 +633,6 @@
 "Nur Diffs" = "Endast diffs";
 "Nur Zeilen mit Unterschieden anzeigen" = "Visa endast rader med skillnader";
 "Identisch" = "Identisk";
-"Bearbeiten …" = "Redigera …";
 "Direkt bearbeiten (%lld Werte)" = "Direktredigera (%lld värden)";
 "Ausgewählte Werte um 1 verringern" = "Minska markerade värden med 1";
 "Ausgewählte Werte um 1 erhöhen" = "Öka markerade värden med 1";

@@ -220,7 +220,6 @@
 "Durchsucht die BIN anhand von Achsen-Headern und glatten 2D-Strukturen nach potentiellen Kennfeldern." = "軸ヘッダや滑らかな 2D 構造をもとに BIN 内からマップ候補を検索します。";
 "Auto" = "自動";
 "Dieses Kennfeld hat nur eine Zeile oder Spalte." = "このマップには行または列が 1 つしかありません。";
-"Anwenden" = "適用";
 "XDF-Element bearbeiten …" = "XDF 要素を編集…";
 "„%@“ ist gesperrt." = "「%@」はロックされています。";
 "Kennfeld aus Auswahl …" = "選択範囲からマップを作成 …";
@@ -356,7 +355,6 @@
 "Neu laden" = "再読み込み";
 "XDF exportieren / speichern unter …" = "XDF を書き出す / 別名で保存…";
 "Entropie" = "エントロピー";
-"Deaktiviert" = "無効";
 "Spalten:" = "列：";
 "Zwillinge suchen" = "ツインを検索";
 "Heatmap-Farbpalette wählen" = "ヒートマップのカラーパレットを選択";
@@ -428,7 +426,6 @@
 "Ohne Korrektur speichern" = "修正せずに保存";
 "Begrenzt die %lld ausgewählten Zellen auf Min / Max (leer = unbegrenzt)." = "選択した %lld 個のセルを最小 / 最大値に制限します（空欄 = 無制限）。";
 "Projekt konnte nicht gespeichert werden:\n%@" = "プロジェクトを保存できませんでした：\n%@";
-"Export fehlgeschlagen:\n%@" = "エクスポートに失敗しました：\n%@";
 "Begrenzen (Clamp) …" = "制限 (Clamp) …";
 "1 Wert (%lld B) nach links schieben" = "1 つの値 (%lld B) を左へシフト";
 "Flächig (4 Ecken)" = "面（4 隅）";
@@ -636,7 +633,6 @@
 "Nur Diffs" = "差分のみ";
 "Nur Zeilen mit Unterschieden anzeigen" = "差分のある行のみ表示";
 "Identisch" = "一致";
-"Bearbeiten …" = "編集 …";
 "Direkt bearbeiten (%lld Werte)" = "直接編集 (%lld 値)";
 "Ausgewählte Werte um 1 verringern" = "選択値を1減らす";
 "Ausgewählte Werte um 1 erhöhen" = "選択値を1増やす";

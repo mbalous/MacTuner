@@ -220,7 +220,6 @@
 "Durchsucht die BIN anhand von Achsen-Headern und glatten 2D-Strukturen nach potentiellen Kennfeldern." = "根据坐标轴标头和平滑 2D 结构在 BIN 中搜索潜在图谱。";
 "Auto" = "自动";
 "Dieses Kennfeld hat nur eine Zeile oder Spalte." = "此图谱只有一行或一列。";
-"Anwenden" = "应用";
 "XDF-Element bearbeiten …" = "编辑 XDF 项目…";
 "„%@“ ist gesperrt." = "“%@”已锁定。";
 "Kennfeld aus Auswahl …" = "从选区创建图谱…";
@@ -356,7 +355,6 @@
 "Neu laden" = "重新载入";
 "XDF exportieren / speichern unter …" = "导出 / 另存为 XDF…";
 "Entropie" = "信息熵";
-"Deaktiviert" = "已停用";
 "Spalten:" = "列数：";
 "Zwillinge suchen" = "搜索孪生图谱";
 "Heatmap-Farbpalette wählen" = "选择热力图调色板";
@@ -428,7 +426,6 @@
 "Ohne Korrektur speichern" = "不修正直接保存";
 "Begrenzt die %lld ausgewählten Zellen auf Min / Max (leer = unbegrenzt)." = "将选中的 %lld 个单元格限制在最小值/最大值范围内（留空 = 不限）。";
 "Projekt konnte nicht gespeichert werden:\n%@" = "无法保存项目：\n%@";
-"Export fehlgeschlagen:\n%@" = "导出失败：\n%@";
 "Begrenzen (Clamp) …" = "限幅 (Clamp)…";
 "1 Wert (%lld B) nach links schieben" = "左移 1 个数值 (%lld B)";
 "Flächig (4 Ecken)" = "平面（4 角）";
@@ -636,7 +633,6 @@
 "Nur Diffs" = "仅差异";
 "Nur Zeilen mit Unterschieden anzeigen" = "仅显示存在差异的行";
 "Identisch" = "一致";
-"Bearbeiten …" = "编辑 …";
 "Direkt bearbeiten (%lld Werte)" = "直接编辑 (%lld 个值)";
 "Ausgewählte Werte um 1 verringern" = "将所选值减 1";
 "Ausgewählte Werte um 1 erhöhen" = "将所选值加 1";
