@@ -16,7 +16,6 @@ targets:
       - ../Sources/MacTuner/TableOps.swift
       - ../Sources/MacTuner/UnitConverter.swift
       - ../Sources/MacTuner/XDF.swift
-      - ../Sources/MacTuner/XDFWriter.swift
     settings:
       GENERATE_INFOPLIST_FILE: YES
       PRODUCT_BUNDLE_IDENTIFIER: de.azendix.mactuner.ipad

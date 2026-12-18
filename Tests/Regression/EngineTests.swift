@@ -104,7 +104,7 @@ final class EngineTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: file) }
         let original: [UInt8] = [0xAA, 0x10, 0x00, 0xBB]
         try Data(original).write(to: file)
-        let model = AppModel()
+        let model = AppModel(restorePrevious: false)
         model.openBin(file)
         XCTAssertEqual(model.bin, original)
 
@@ -120,6 +120,29 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(model.bin, original)
         model.redo()
         XCTAssertEqual(model.bin, changed)
+    }
+
+    func testVersionOneProjectRoundTrip() throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: file) }
+        let legacy = """
+        {
+          "formatVersion":1, "savedAt":"2020-01-01T00:00:00Z",
+          "binName":"synthetic.bin", "binBase64":"AAL/", "extraCompares":[],
+          "mapNotes":{"byKey":{},"byTitle":{}}, "history":[], "snapshots":[],
+          "favorites":[], "lockedItems":[], "safeRanges":{}
+        }
+        """
+        try legacy.write(to: file, atomically: true, encoding: .utf8)
+        let project = try MacTunerProject.load(from: file)
+        let bytes = try XCTUnwrap(project.binBase64.flatMap { Data(base64Encoded: $0) })
+        XCTAssertEqual(Array(bytes), [0, 2, 255])
+        XCTAssertNil(project.compareBase64)
+        try MacTunerProject.save(project, to: file)
+        let saved = try MacTunerProject.load(from: file)
+        XCTAssertEqual(saved.formatVersion, 1)
+        XCTAssertEqual(saved.binName, project.binName)
+        XCTAssertEqual(saved.binBase64, project.binBase64)
     }
 
     private func contract() throws -> Contract {

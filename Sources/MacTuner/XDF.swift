@@ -211,8 +211,8 @@ enum XDFParser {
            prefix.hasPrefix("XDF") && !prefix.hasPrefix("<") {
             return try loadLegacy(rawData, url: url)
         }
-        let doc = try XMLDocument(data: rawData, options: [])
-        guard let root = doc.rootElement(), root.name == "XDFFORMAT" else { throw XDFError.invalid("kein <XDFFORMAT>") }
+        let root = try XDFXMLReader.read(rawData)
+        guard root.name == "XDFFORMAT" else { throw XDFError.invalid("kein <XDFFORMAT>") }
         guard let header = root.child("XDFHEADER") else { throw XDFError.invalid("kein <XDFHEADER>") }
 
         var d = Defaults()
@@ -231,7 +231,7 @@ enum XDFParser {
             if let i = int(c.attr("index")) { categories[i] = c.attr("name") ?? String(localized: "Kategorie \(i)") }
         }
 
-        func layout(_ e: XMLElement?, rows: Int? = nil, cols: Int? = nil) -> DataLayout? {
+        func layout(_ e: XDFElement?, rows: Int? = nil, cols: Int? = nil) -> DataLayout? {
             guard let e, let addr = int(e.attr("mmedaddress")) else { return nil }
             let flags = int(e.attr("mmedtypeflags"))
                 ?? ((d.signed ? 0x1 : 0) | (d.lsbFirst ? 0x2 : 0) | (d.isFloat ? 0x10000 : 0))
@@ -246,7 +246,7 @@ enum XDFParser {
                 cols: cols ?? max(1, int(e.attr("mmedcolcount")) ?? 1))
         }
 
-        func scaling(_ e: XMLElement) -> Scaling {
+        func scaling(_ e: XDFElement) -> Scaling {
             let eq = e.child("MATH")?.attr("equation") ?? "X"
             return Scaling(
                 equation: eq,
@@ -256,7 +256,7 @@ enum XDFParser {
                 output: int(e.child("outputtype")?.stringValue).flatMap(OutputType.init) ?? d.output)
         }
 
-        func axis(_ e: XMLElement?, fallbackCount: Int) -> Axis {
+        func axis(_ e: XDFElement?, fallbackCount: Int) -> Axis {
             guard let e else { return Axis(source: .none, count: fallbackCount, scaling: .identity) }
             let count = int(e.child("indexcount")?.stringValue) ?? fallbackCount
             let labels = e.children("LABEL")
@@ -270,10 +270,10 @@ enum XDFParser {
         }
 
         var items: [XDFItem] = []
-        var itemElements: [XMLElement] = []
-        for child in root.children?.compactMap({ $0 as? XMLElement }) ?? [] {
+        var itemElements: [XDFElement] = []
+        for child in root.elements {
             if child.name == "TABLEINFO" || child.name == "XDFGROUP" {
-                itemElements.append(contentsOf: child.children?.compactMap { $0 as? XMLElement } ?? [])
+                itemElements.append(contentsOf: child.elements)
             } else {
                 itemElements.append(child)
             }
@@ -545,10 +545,57 @@ enum XDFParser {
     }
 }
 
-private extension XMLElement {
-    func child(_ name: String) -> XMLElement? { elements(forName: name).first }
-    func children(_ name: String) -> [XMLElement] { elements(forName: name) }
-    func attr(_ name: String) -> String? { attribute(forName: name)?.stringValue }
+// XMLDocument is unavailable on iPadOS. Use the same Foundation XMLParser reader on both platforms.
+private final class XDFElement {
+    let name: String
+    let attributes: [String: String]
+    var elements: [XDFElement] = []
+    var text = ""
+
+    init(name: String, attributes: [String: String]) {
+        self.name = name
+        self.attributes = attributes
+    }
+
+    var stringValue: String? { text }
+    func child(_ name: String) -> XDFElement? { elements.first { $0.name == name } }
+    func children(_ name: String) -> [XDFElement] { elements.filter { $0.name == name } }
+    func attr(_ name: String) -> String? { attributes[name] }
+}
+
+private final class XDFXMLReader: NSObject, XMLParserDelegate {
+    private var root: XDFElement?
+    private var stack: [XDFElement] = []
+
+    static func read(_ data: Data) throws -> XDFElement {
+        let reader = XDFXMLReader()
+        let parser = XMLParser(data: data)
+        parser.delegate = reader
+        guard parser.parse(), let root = reader.root else {
+            throw parser.parserError ?? XDFError.invalid("kein <XDFFORMAT>")
+        }
+        return root
+    }
+
+    func parser(_ parser: XMLParser, didStartElement name: String, namespaceURI: String?,
+                qualifiedName: String?, attributes: [String: String]) {
+        let element = XDFElement(name: name, attributes: attributes)
+        if let parent = stack.last { parent.elements.append(element) } else { root = element }
+        stack.append(element)
+    }
+
+    func parser(_ parser: XMLParser, foundCharacters string: String) {
+        stack.last?.text.append(string)
+    }
+
+    func parser(_ parser: XMLParser, foundCDATA data: Data) {
+        stack.last?.text.append(String(decoding: data, as: UTF8.self))
+    }
+
+    func parser(_ parser: XMLParser, didEndElement name: String, namespaceURI: String?, qualifiedName: String?) {
+        guard let element = stack.popLast() else { return }
+        stack.last?.text.append(element.text)
+    }
 }
 
 extension String {

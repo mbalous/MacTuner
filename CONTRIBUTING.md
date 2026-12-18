@@ -21,8 +21,9 @@ Run the relevant checks locally:
 | iPad | Follow [the simulator build instructions](iPad/README.md) |
 | Web | `npm ci --prefix web` then `bash scripts/ci/test-web.sh` (Node 24) |
 | Browser | After the web build: `npm --prefix web exec -w @mactuner/studio -- playwright install chromium` and `npm --prefix web run test:browser -w @mactuner/studio -- --project=chromium` |
+| Shared engine contract | After `npm ci --prefix web`, run `bash scripts/ci/test-parity.sh` on macOS |
 | Rust | After the web build, in `web/apps/studio/src-tauri`: `cargo fmt --all -- --check`, `cargo clippy --locked --all-targets -- -D warnings`, and `cargo test --locked` |
 | Localization | `python3 scripts/ci/validate-localization.py` and `node scripts/build-locales.mjs` |
-| Repository and workflows | `python3 scripts/ci/validate-repository.py` (checks tracked files), `actionlint`, and `shellcheck scripts/ci/*.sh scripts/tdd.sh scripts/release-local.sh` |
+| Repository and workflows | `bash scripts/ci/check.sh` (requires `actionlint`, `shellcheck`, and `zsh`) |
 
 The native CLI smoke tests use `Samples/all_datatypes.xdf` and generate both binary inputs in a temporary directory. `Tests/Fixtures/parity.json` supplies expected values for both Swift XCTest and Web Vitest. Keep these fixtures synthetic and update shared expectations in one place.
