@@ -220,7 +220,6 @@
 "Durchsucht die BIN anhand von Achsen-Headern und glatten 2D-Strukturen nach potentiellen Kennfeldern." = "Procura mapas potenciais no BIN com base em cabeçalhos de eixos e estruturas 2D suaves.";
 "Auto" = "Automático";
 "Dieses Kennfeld hat nur eine Zeile oder Spalte." = "Este mapa tem apenas uma linha ou coluna.";
-"Anwenden" = "Aplicar";
 "XDF-Element bearbeiten …" = "Editar elemento XDF …";
 "„%@“ ist gesperrt." = "“%@” está bloqueado.";
 "Kennfeld aus Auswahl …" = "Mapa a partir da seleção…";
@@ -356,7 +355,6 @@
 "Neu laden" = "Recarregar";
 "XDF exportieren / speichern unter …" = "Exportar / guardar XDF como …";
 "Entropie" = "Entropia";
-"Deaktiviert" = "Desativado";
 "Spalten:" = "Colunas:";
 "Zwillinge suchen" = "Procurar gémeos";
 "Heatmap-Farbpalette wählen" = "Escolher paleta de cores do mapa de calor";
@@ -428,7 +426,6 @@
 "Ohne Korrektur speichern" = "Guardar sem correção";
 "Begrenzt die %lld ausgewählten Zellen auf Min / Max (leer = unbegrenzt)." = "Limita as %lld células selecionadas a Mín. / Máx. (vazio = sem limite).";
 "Projekt konnte nicht gespeichert werden:\n%@" = "Não foi possível guardar o projeto:\n%@";
-"Export fehlgeschlagen:\n%@" = "Falha ao exportar:\n%@";
 "Begrenzen (Clamp) …" = "Limitar (Clamp)…";
 "1 Wert (%lld B) nach links schieben" = "Deslocar 1 valor (%lld B) para a esquerda";
 "Flächig (4 Ecken)" = "Na área (4 cantos)";
@@ -636,7 +633,6 @@
 "Nur Diffs" = "Apenas diffs";
 "Nur Zeilen mit Unterschieden anzeigen" = "Mostrar apenas linhas com diferenças";
 "Identisch" = "Idêntico";
-"Bearbeiten …" = "Editar …";
 "Direkt bearbeiten (%lld Werte)" = "Edição direta (%lld valores)";
 "Ausgewählte Werte um 1 verringern" = "Diminuir valores selecionados em 1";
 "Ausgewählte Werte um 1 erhöhen" = "Aumentar valores selecionados em 1";

@@ -3,8 +3,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 /// Companion iPadOS entry point for reviewing maps, comparing BINs, and making quick edits on the road.
-/// Shares the platform-independent core engine (`XDF.swift`, `Expr.swift`, `Changes.swift`, `TableOps.swift`,
-/// `UnitConverter.swift`, `ChecksumEngine.swift`, `MapDiagnostics.swift`, `XDFWriter.swift`).
+/// Uses the shared XDF reader, expression evaluator, binary codec, and change detection.
 @main
 struct MacTunerPadApp: App {
     @StateObject private var store = PadDocumentStore()

@@ -220,7 +220,6 @@
 "Durchsucht die BIN anhand von Achsen-Headern und glatten 2D-Strukturen nach potentiellen Kennfeldern." = "Претражује BIN за потенцијалним мапама на основу заглавља оса и глатких 2D структура.";
 "Auto" = "Аутоматски";
 "Dieses Kennfeld hat nur eine Zeile oder Spalte." = "Ова мапа има само један ред или колону.";
-"Anwenden" = "Примени";
 "XDF-Element bearbeiten …" = "Измени XDF ставку …";
 "„%@“ ist gesperrt." = "„%@“ је закључана.";
 "Kennfeld aus Auswahl …" = "Мапа од избора …";
@@ -356,7 +355,6 @@
 "Neu laden" = "Учитај поново";
 "XDF exportieren / speichern unter …" = "Извези / сачувај XDF као …";
 "Entropie" = "Ентропија";
-"Deaktiviert" = "Онемогућено";
 "Spalten:" = "Колоне:";
 "Zwillinge suchen" = "Пронађи близанце";
 "Heatmap-Farbpalette wählen" = "Изабери палету боја топлотне мапе";
@@ -428,7 +426,6 @@
 "Ohne Korrektur speichern" = "Сачувај без исправке";
 "Begrenzt die %lld ausgewählten Zellen auf Min / Max (leer = unbegrenzt)." = "Ограничава %lld изабраних ћелија на мин / макс (празно = неограничено).";
 "Projekt konnte nicht gespeichert werden:\n%@" = "Чување пројекта није успело:\n%@";
-"Export fehlgeschlagen:\n%@" = "Извоз није успео:\n%@";
 "Begrenzen (Clamp) …" = "Ограничи (Цламп) …";
 "1 Wert (%lld B) nach links schieben" = "Помери 1 вредност (%lld B) улево";
 "Flächig (4 Ecken)" = "Површински (4 угла)";
@@ -636,7 +633,6 @@
 "Nur Diffs" = "Само разлике";
 "Nur Zeilen mit Unterschieden anzeigen" = "Прикажи само редове са разликама";
 "Identisch" = "Идентично";
-"Bearbeiten …" = "Уреди …";
 "Direkt bearbeiten (%lld Werte)" = "Директно уређивање (%lld вредности)";
 "Ausgewählte Werte um 1 verringern" = "Смањи изабране вредности за 1";
 "Ausgewählte Werte um 1 erhöhen" = "Повећај изабране вредности за 1";

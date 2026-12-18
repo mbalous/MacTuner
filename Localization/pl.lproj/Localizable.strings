@@ -220,7 +220,6 @@
 "Durchsucht die BIN anhand von Achsen-Headern und glatten 2D-Strukturen nach potentiellen Kennfeldern." = "Przeszukuje plik BIN pod kątem potencjalnych map na podstawie nagłówków osi i gładkich struktur 2D.";
 "Auto" = "Auto";
 "Dieses Kennfeld hat nur eine Zeile oder Spalte." = "Ta mapa ma tylko jeden wiersz lub jedną kolumnę.";
-"Anwenden" = "Zastosuj";
 "XDF-Element bearbeiten …" = "Edytuj element XDF…";
 "„%@“ ist gesperrt." = "„%@” jest zablokowana.";
 "Kennfeld aus Auswahl …" = "Mapa z zaznaczenia …";
@@ -356,7 +355,6 @@
 "Neu laden" = "Wczytaj ponownie";
 "XDF exportieren / speichern unter …" = "Eksportuj / zapisz XDF jako…";
 "Entropie" = "Entropia";
-"Deaktiviert" = "Wyłączone";
 "Spalten:" = "Kolumny:";
 "Zwillinge suchen" = "Szukaj bliźniaków";
 "Heatmap-Farbpalette wählen" = "Wybierz paletę kolorów mapy ciepła";
@@ -428,7 +426,6 @@
 "Ohne Korrektur speichern" = "Zapisz bez korekty";
 "Begrenzt die %lld ausgewählten Zellen auf Min / Max (leer = unbegrenzt)." = "Ogranicza zaznaczone komórki (%lld) do wartości Min / Max (puste = bez limitu).";
 "Projekt konnte nicht gespeichert werden:\n%@" = "Nie udało się zapisać projektu:\n%@";
-"Export fehlgeschlagen:\n%@" = "Eksport nie powiódł się:\n%@";
 "Begrenzen (Clamp) …" = "Ogranicz (Clamp) …";
 "1 Wert (%lld B) nach links schieben" = "Przesuń o 1 wartość (%lld B) w lewo";
 "Flächig (4 Ecken)" = "Powierzchniowo (4 rogi)";
@@ -636,7 +633,6 @@
 "Nur Diffs" = "Tylko różnice";
 "Nur Zeilen mit Unterschieden anzeigen" = "Pokaż tylko wiersze z różnicami";
 "Identisch" = "Identyczny";
-"Bearbeiten …" = "Edytuj …";
 "Direkt bearbeiten (%lld Werte)" = "Edycja bezpośrednia (%lld wartości)";
 "Ausgewählte Werte um 1 verringern" = "Zmniejsz wybrane wartości o 1";
 "Ausgewählte Werte um 1 erhöhen" = "Zwiększ wybrane wartości o 1";

@@ -1,0 +1,19 @@
+name: MacTunerPad
+options:
+  deploymentTarget:
+    iOS: '17.0'
+targets:
+  MacTunerPad:
+    type: application
+    platform: iOS
+    sources:
+      - MacTunerPadApp.swift
+      - ../Sources/MacTuner/BinCodec.swift
+      - ../Sources/MacTuner/Changes.swift
+      - ../Sources/MacTuner/Expr.swift
+      - ../Sources/MacTuner/XDF.swift
+    settings:
+      GENERATE_INFOPLIST_FILE: YES
+      PRODUCT_BUNDLE_IDENTIFIER: de.azendix.mactuner.ipad
+      SWIFT_VERSION: '5.0'
+      TARGETED_DEVICE_FAMILY: '2'

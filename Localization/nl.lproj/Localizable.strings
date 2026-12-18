@@ -220,7 +220,6 @@
 "Durchsucht die BIN anhand von Achsen-Headern und glatten 2D-Strukturen nach potentiellen Kennfeldern." = "Doorzoekt de BIN op mogelijke kenvelden aan de hand van as-headers en vloeiende 2D-structuren.";
 "Auto" = "Auto";
 "Dieses Kennfeld hat nur eine Zeile oder Spalte." = "Dit kenveld heeft slechts één rij of kolom.";
-"Anwenden" = "Pas toe";
 "XDF-Element bearbeiten …" = "XDF-element bewerken …";
 "„%@“ ist gesperrt." = "“%@” is vergrendeld.";
 "Kennfeld aus Auswahl …" = "Kenveld uit selectie…";
@@ -356,7 +355,6 @@
 "Neu laden" = "Laad opnieuw";
 "XDF exportieren / speichern unter …" = "XDF exporteren / bewaren als …";
 "Entropie" = "Entropie";
-"Deaktiviert" = "Uitgeschakeld";
 "Spalten:" = "Kolommen:";
 "Zwillinge suchen" = "Tweelingen zoeken";
 "Heatmap-Farbpalette wählen" = "Heatmap-kleurenpalet kiezen";
@@ -428,7 +426,6 @@
 "Ohne Korrektur speichern" = "Bewaar zonder correctie";
 "Begrenzt die %lld ausgewählten Zellen auf Min / Max (leer = unbegrenzt)." = "Begrenst de %lld geselecteerde cellen tot min / max (leeg = onbegrensd).";
 "Projekt konnte nicht gespeichert werden:\n%@" = "Kan project niet bewaren:\n%@";
-"Export fehlgeschlagen:\n%@" = "Exporteren mislukt:\n%@";
 "Begrenzen (Clamp) …" = "Begrenzen (Clamp)…";
 "1 Wert (%lld B) nach links schieben" = "1 waarde (%lld B) naar links schuiven";
 "Flächig (4 Ecken)" = "Vlak (4 hoeken)";
@@ -636,7 +633,6 @@
 "Nur Diffs" = "Alleen diffs";
 "Nur Zeilen mit Unterschieden anzeigen" = "Alleen rijen met verschillen tonen";
 "Identisch" = "Identiek";
-"Bearbeiten …" = "Bewerken …";
 "Direkt bearbeiten (%lld Werte)" = "Direct bewerken (%lld waarden)";
 "Ausgewählte Werte um 1 verringern" = "Geselecteerde waarden met 1 verlagen";
 "Ausgewählte Werte um 1 erhöhen" = "Geselecteerde waarden met 1 verhogen";

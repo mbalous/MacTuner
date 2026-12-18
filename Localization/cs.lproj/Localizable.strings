@@ -220,7 +220,6 @@
 "Durchsucht die BIN anhand von Achsen-Headern und glatten 2D-Strukturen nach potentiellen Kennfeldern." = "Prohledá BIN podle hlaviček os a hladkých 2D struktur a vyhledá potenciální mapy.";
 "Auto" = "Automaticky";
 "Dieses Kennfeld hat nur eine Zeile oder Spalte." = "Tato mapa má pouze jeden řádek nebo sloupec.";
-"Anwenden" = "Použít";
 "XDF-Element bearbeiten …" = "Upravit prvek XDF…";
 "„%@“ ist gesperrt." = "„%@“ je zamčena.";
 "Kennfeld aus Auswahl …" = "Mapa z výběru…";
@@ -356,7 +355,6 @@
 "Neu laden" = "Načíst znovu";
 "XDF exportieren / speichern unter …" = "Exportovat / uložit XDF jako…";
 "Entropie" = "Entropie";
-"Deaktiviert" = "Deaktivováno";
 "Spalten:" = "Sloupce:";
 "Zwillinge suchen" = "Hledat dvojčata";
 "Heatmap-Farbpalette wählen" = "Vybrat barevnou paletu heatmapy";
@@ -428,7 +426,6 @@
 "Ohne Korrektur speichern" = "Uložit bez opravy";
 "Begrenzt die %lld ausgewählten Zellen auf Min / Max (leer = unbegrenzt)." = "Omezí %lld vybraných buněk na Min / Max (prázdné = neomezeno).";
 "Projekt konnte nicht gespeichert werden:\n%@" = "Projekt se nepodařilo uložit:\n%@";
-"Export fehlgeschlagen:\n%@" = "Export se nezdařil:\n%@";
 "Begrenzen (Clamp) …" = "Omezit (Clamp)…";
 "1 Wert (%lld B) nach links schieben" = "Posunout o 1 hodnotu (%lld B) doleva";
 "Flächig (4 Ecken)" = "Plošně (4 rohy)";
@@ -636,7 +633,6 @@
 "Nur Diffs" = "Jen rozdíly";
 "Nur Zeilen mit Unterschieden anzeigen" = "Zobrazit pouze řádky s rozdíly";
 "Identisch" = "Shodné";
-"Bearbeiten …" = "Upravit …";
 "Direkt bearbeiten (%lld Werte)" = "Přímá úprava (%lld hodnot)";
 "Ausgewählte Werte um 1 verringern" = "Snížit vybrané hodnoty o 1";
 "Ausgewählte Werte um 1 erhöhen" = "Zvýšit vybrané hodnoty o 1";

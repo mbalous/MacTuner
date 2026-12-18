@@ -220,7 +220,6 @@
 "Durchsucht die BIN anhand von Achsen-Headern und glatten 2D-Strukturen nach potentiellen Kennfeldern." = "축 헤더와 매끄러운 2D 구조를 기준으로 BIN에서 잠재적 맵을 검색합니다.";
 "Auto" = "자동";
 "Dieses Kennfeld hat nur eine Zeile oder Spalte." = "이 맵에는 행 또는 열이 하나만 있습니다.";
-"Anwenden" = "적용";
 "XDF-Element bearbeiten …" = "XDF 요소 편집…";
 "„%@“ ist gesperrt." = "“%@”이(가) 잠겨 있습니다.";
 "Kennfeld aus Auswahl …" = "선택 영역으로 맵 생성 …";
@@ -356,7 +355,6 @@
 "Neu laden" = "다시 불러오기";
 "XDF exportieren / speichern unter …" = "XDF 내보내기 / 다른 이름으로 저장…";
 "Entropie" = "엔트로피";
-"Deaktiviert" = "비활성화됨";
 "Spalten:" = "열:";
 "Zwillinge suchen" = "쌍둥이 찾기";
 "Heatmap-Farbpalette wählen" = "히트맵 색상 팔레트 선택";
@@ -428,7 +426,6 @@
 "Ohne Korrektur speichern" = "수정하지 않고 저장";
 "Begrenzt die %lld ausgewählten Zellen auf Min / Max (leer = unbegrenzt)." = "선택한 %lld개 셀을 최소/최대값으로 제한합니다 (비워 두면 무제한).";
 "Projekt konnte nicht gespeichert werden:\n%@" = "프로젝트를 저장하지 못했습니다:\n%@";
-"Export fehlgeschlagen:\n%@" = "내보내지 못했습니다:\n%@";
 "Begrenzen (Clamp) …" = "범위 제한(Clamp) …";
 "1 Wert (%lld B) nach links schieben" = "값 1개(%lld B) 왼쪽으로 이동";
 "Flächig (4 Ecken)" = "면 보간 (4개 모서리)";
@@ -636,7 +633,6 @@
 "Nur Diffs" = "차이만";
 "Nur Zeilen mit Unterschieden anzeigen" = "차이가 있는 행만 표시";
 "Identisch" = "동일";
-"Bearbeiten …" = "편집 …";
 "Direkt bearbeiten (%lld Werte)" = "직접 편집 (%lld개 값)";
 "Ausgewählte Werte um 1 verringern" = "선택한 값을 1 감소";
 "Ausgewählte Werte um 1 erhöhen" = "선택한 값을 1 증가";

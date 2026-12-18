@@ -220,7 +220,6 @@
 "Durchsucht die BIN anhand von Achsen-Headern und glatten 2D-Strukturen nach potentiellen Kennfeldern." = "Durchsucht die BIN anhand von Achsen-Headern und glatten 2D-Strukturen nach potentiellen Kennfeldern.";
 "Auto" = "Auto";
 "Dieses Kennfeld hat nur eine Zeile oder Spalte." = "Dieses Kennfeld hat nur eine Zeile oder Spalte.";
-"Anwenden" = "Anwenden";
 "XDF-Element bearbeiten …" = "XDF-Element bearbeiten …";
 "„%@“ ist gesperrt." = "„%@“ ist gesperrt.";
 "Kennfeld aus Auswahl …" = "Kennfeld aus Auswahl …";
@@ -356,7 +355,6 @@
 "Neu laden" = "Neu laden";
 "XDF exportieren / speichern unter …" = "XDF exportieren / speichern unter …";
 "Entropie" = "Entropie";
-"Deaktiviert" = "Deaktiviert";
 "Spalten:" = "Spalten:";
 "Zwillinge suchen" = "Zwillinge suchen";
 "Heatmap-Farbpalette wählen" = "Heatmap-Farbpalette wählen";
@@ -428,7 +426,6 @@
 "Ohne Korrektur speichern" = "Ohne Korrektur speichern";
 "Begrenzt die %lld ausgewählten Zellen auf Min / Max (leer = unbegrenzt)." = "Begrenzt die %lld ausgewählten Zellen auf Min / Max (leer = unbegrenzt).";
 "Projekt konnte nicht gespeichert werden:\n%@" = "Projekt konnte nicht gespeichert werden:\n%@";
-"Export fehlgeschlagen:\n%@" = "Export fehlgeschlagen:\n%@";
 "Begrenzen (Clamp) …" = "Begrenzen (Clamp) …";
 "1 Wert (%lld B) nach links schieben" = "1 Wert (%lld B) nach links schieben";
 "Flächig (4 Ecken)" = "Flächig (4 Ecken)";
@@ -636,7 +633,6 @@
 "Nur Diffs" = "Nur Diffs";
 "Nur Zeilen mit Unterschieden anzeigen" = "Nur Zeilen mit Unterschieden anzeigen";
 "Identisch" = "Identisch";
-"Bearbeiten …" = "Bearbeiten …";
 "Direkt bearbeiten (%lld Werte)" = "Direkt bearbeiten (%lld Werte)";
 "Ausgewählte Werte um 1 verringern" = "Ausgewählte Werte um 1 verringern";
 "Ausgewählte Werte um 1 erhöhen" = "Ausgewählte Werte um 1 erhöhen";

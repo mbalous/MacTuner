@@ -220,7 +220,6 @@
 "Durchsucht die BIN anhand von Achsen-Headern und glatten 2D-Strukturen nach potentiellen Kennfeldern." = "Pretražuje BIN za potencijalne mape na temelju zaglavlja osi i glatkih 2D struktura.";
 "Auto" = "Automatski";
 "Dieses Kennfeld hat nur eine Zeile oder Spalte." = "Ova mapa ima samo jedan redak ili stupac.";
-"Anwenden" = "Primijeni";
 "XDF-Element bearbeiten …" = "Uredi XDF element …";
 "„%@“ ist gesperrt." = "„%@“ je zaključano.";
 "Kennfeld aus Auswahl …" = "Mapa iz odabira …";
@@ -356,7 +355,6 @@
 "Neu laden" = "Ponovno učitaj";
 "XDF exportieren / speichern unter …" = "Izvezi / spremi XDF kao …";
 "Entropie" = "Entropija";
-"Deaktiviert" = "Onemogućeno";
 "Spalten:" = "Stupci:";
 "Zwillinge suchen" = "Traži blizance";
 "Heatmap-Farbpalette wählen" = "Odaberi paletu boja toplinske karte";
@@ -428,7 +426,6 @@
 "Ohne Korrektur speichern" = "Spremi bez ispravka";
 "Begrenzt die %lld ausgewählten Zellen auf Min / Max (leer = unbegrenzt)." = "Ograničava odabranih %lld ćelija na min / maks (prazno = neograničeno).";
 "Projekt konnte nicht gespeichert werden:\n%@" = "Projekt se ne može spremiti:\n%@";
-"Export fehlgeschlagen:\n%@" = "Izvoz nije uspio:\n%@";
 "Begrenzen (Clamp) …" = "Ograniči (Clamp) …";
 "1 Wert (%lld B) nach links schieben" = "Pomakni 1 vrijednost (%lld B) ulijevo";
 "Flächig (4 Ecken)" = "Površinski (4 kuta)";
@@ -636,7 +633,6 @@
 "Nur Diffs" = "Samo razlike";
 "Nur Zeilen mit Unterschieden anzeigen" = "Prikaži samo retke s razlikama";
 "Identisch" = "Identično";
-"Bearbeiten …" = "Uredi …";
 "Direkt bearbeiten (%lld Werte)" = "Izravno uređivanje (%lld vrijednosti)";
 "Ausgewählte Werte um 1 verringern" = "Smanji odabrane vrijednosti za 1";
 "Ausgewählte Werte um 1 erhöhen" = "Povećaj odabrane vrijednosti za 1";

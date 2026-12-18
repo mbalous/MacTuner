@@ -220,7 +220,6 @@
 "Durchsucht die BIN anhand von Achsen-Headern und glatten 2D-Strukturen nach potentiellen Kennfeldern." = "Scans the BIN for potential maps based on axis headers and smooth 2D structures.";
 "Auto" = "Auto";
 "Dieses Kennfeld hat nur eine Zeile oder Spalte." = "This map has only one row or column.";
-"Anwenden" = "Apply";
 "XDF-Element bearbeiten …" = "Edit XDF Item…";
 "„%@“ ist gesperrt." = "“%@” is locked.";
 "Kennfeld aus Auswahl …" = "Map from Selection…";
@@ -356,7 +355,6 @@
 "Neu laden" = "Reload";
 "XDF exportieren / speichern unter …" = "Export / Save XDF As…";
 "Entropie" = "Entropy";
-"Deaktiviert" = "Disabled";
 "Spalten:" = "Columns:";
 "Zwillinge suchen" = "Find Twins";
 "Heatmap-Farbpalette wählen" = "Choose heatmap color palette";
@@ -428,7 +426,6 @@
 "Ohne Korrektur speichern" = "Save Without Correction";
 "Begrenzt die %lld ausgewählten Zellen auf Min / Max (leer = unbegrenzt)." = "Clamps the %lld selected cells to Min / Max (empty = unlimited).";
 "Projekt konnte nicht gespeichert werden:\n%@" = "Project could not be saved:\n%@";
-"Export fehlgeschlagen:\n%@" = "Export failed:\n%@";
 "Begrenzen (Clamp) …" = "Clamp…";
 "1 Wert (%lld B) nach links schieben" = "Shift 1 value (%lld B) left";
 "Flächig (4 Ecken)" = "Across Area (4 Corners)";
@@ -636,7 +633,6 @@
 "Nur Diffs" = "Diffs Only";
 "Nur Zeilen mit Unterschieden anzeigen" = "Show only rows containing differences";
 "Identisch" = "Identical";
-"Bearbeiten …" = "Edit …";
 "Direkt bearbeiten (%lld Werte)" = "Direct Edit (%lld values)";
 "Ausgewählte Werte um 1 verringern" = "Decrease selected values by 1";
 "Ausgewählte Werte um 1 erhöhen" = "Increase selected values by 1";

@@ -220,7 +220,6 @@
 "Durchsucht die BIN anhand von Achsen-Headern und glatten 2D-Strukturen nach potentiellen Kennfeldern." = "根據座標軸標頭與平滑 2D 結構搜尋 BIN 中可能的圖譜。";
 "Auto" = "自動";
 "Dieses Kennfeld hat nur eine Zeile oder Spalte." = "此圖譜只有一列或一欄。";
-"Anwenden" = "套用";
 "XDF-Element bearbeiten …" = "編輯 XDF 項目…";
 "„%@“ ist gesperrt." = "「%@」已鎖定。";
 "Kennfeld aus Auswahl …" = "從所選範圍建立圖譜 …";
@@ -356,7 +355,6 @@
 "Neu laden" = "重新載入";
 "XDF exportieren / speichern unter …" = "匯出 / 另存 XDF…";
 "Entropie" = "熵";
-"Deaktiviert" = "已停用";
 "Spalten:" = "欄數：";
 "Zwillinge suchen" = "搜尋雙胞圖譜";
 "Heatmap-Farbpalette wählen" = "選擇熱圖調色盤";
@@ -428,7 +426,6 @@
 "Ohne Korrektur speichern" = "不修正並儲存";
 "Begrenzt die %lld ausgewählten Zellen auf Min / Max (leer = unbegrenzt)." = "將所選的 %lld 個儲存格限制於最小值 / 最大值之間（留空 = 不限制）。";
 "Projekt konnte nicht gespeichert werden:\n%@" = "無法儲存專案：\n%@";
-"Export fehlgeschlagen:\n%@" = "匯出失敗：\n%@";
 "Begrenzen (Clamp) …" = "限制範圍 (Clamp) …";
 "1 Wert (%lld B) nach links schieben" = "向左移 1 個數值 (%lld B)";
 "Flächig (4 Ecken)" = "平面（4 角）";
@@ -636,7 +633,6 @@
 "Nur Diffs" = "僅差異";
 "Nur Zeilen mit Unterschieden anzeigen" = "僅顯示存在差異的列";
 "Identisch" = "一致";
-"Bearbeiten …" = "編輯 …";
 "Direkt bearbeiten (%lld Werte)" = "直接編輯 (%lld 個值)";
 "Ausgewählte Werte um 1 verringern" = "將所選值減 1";
 "Ausgewählte Werte um 1 erhöhen" = "將所選值加 1";
