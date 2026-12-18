@@ -94,12 +94,17 @@ final class EngineTests: XCTestCase {
             let item = try XCTUnwrap(definition.items.first { $0.title == expected.title })
             XCTAssertEqual(item.data.offset(Cell(r: expected.row, c: expected.column)), expected.offset)
         }
+        let mixedText = """
+        <XDFFORMAT><XDFHEADER><deftitle>Map &amp; <![CDATA[axes <1>]]></deftitle></XDFHEADER></XDFFORMAT>
+        """
+        try mixedText.write(to: exported, atomically: true, encoding: .utf8)
+        XCTAssertEqual(try XDFParser.load(exported).title, "Map & axes <1>")
         try "<not-an-xdf/>".write(to: exported, atomically: true, encoding: .utf8)
         XCTAssertThrowsError(try XDFParser.load(exported))
     }
 
     @MainActor
-    func testBinaryEditUndoAndRedoPreserveUntouchedBytes() throws {
+    func testBinaryEditUndoAndRedoPreserveUntouchedBytes() async throws {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString).bin")
         defer { try? FileManager.default.removeItem(at: file) }
         let original: [UInt8] = [0xAA, 0x10, 0x00, 0xBB]

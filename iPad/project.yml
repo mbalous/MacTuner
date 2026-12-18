@@ -10,11 +10,7 @@ targets:
       - MacTunerPadApp.swift
       - ../Sources/MacTuner/BinCodec.swift
       - ../Sources/MacTuner/Changes.swift
-      - ../Sources/MacTuner/ChecksumEngine.swift
       - ../Sources/MacTuner/Expr.swift
-      - ../Sources/MacTuner/MapDiagnostics.swift
-      - ../Sources/MacTuner/TableOps.swift
-      - ../Sources/MacTuner/UnitConverter.swift
       - ../Sources/MacTuner/XDF.swift
     settings:
       GENERATE_INFOPLIST_FILE: YES

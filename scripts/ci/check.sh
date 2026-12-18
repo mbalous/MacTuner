@@ -8,3 +8,4 @@ actionlint
 shellcheck scripts/release-local.sh scripts/tdd.sh scripts/ci/*.sh
 zsh -n build_app.sh
 zsh -n scripts/notarize.sh
+zsh -n scripts/mactuner

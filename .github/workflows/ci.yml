@@ -43,7 +43,7 @@ jobs:
       - run: python3 scripts/ci/validate-repository.py
       - name: Install workflow and shell validators
         run: |
-          curl --fail --silent --show-error --location https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o "$RUNNER_TEMP/actionlint.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o "$RUNNER_TEMP/actionlint.tar.gz"
           echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum --check
           tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP" actionlint
           sudo apt-get install -y zsh shellcheck
@@ -53,6 +53,7 @@ jobs:
           shellcheck scripts/release-local.sh scripts/tdd.sh scripts/ci/*.sh
           zsh -n build_app.sh
           zsh -n scripts/notarize.sh
+          zsh -n scripts/mactuner
 
   localization:
     name: Localization
@@ -125,9 +126,7 @@ jobs:
           browsers=(chromium)
           if [[ "$CI_MODE" == nightly ]]; then browsers+=(firefox webkit); fi
           npm exec --workspace=@mactuner/studio -- playwright install --with-deps "${browsers[@]}"
-          for browser in "${browsers[@]}"; do
-            npm run test:browser --workspace=@mactuner/studio -- --project="$browser"
-          done
+          npm run test:browser --workspace=@mactuner/studio -- "${browsers[@]/#/--project=}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
@@ -168,6 +167,7 @@ jobs:
         with:
           path: .build
           key: macos-26-${{ runner.arch }}-xcode-26.5-swift-${{ hashFiles('Package.swift', 'Sources/**/*.swift', 'Tests/**/*.swift') }}
+          restore-keys: macos-26-${{ runner.arch }}-xcode-26.5-swift-
       - name: Build and verify MacTuner.app
         shell: bash
         run: bash scripts/ci/test-swift.sh 2>&1 | tee "$RUNNER_TEMP/swift-validation.log"
@@ -201,7 +201,7 @@ jobs:
           persist-credentials: false
       - name: Install XcodeGen
         run: |
-          curl --fail --silent --show-error --location https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip -o "$RUNNER_TEMP/xcodegen.zip"
+          curl --fail --silent --show-error --location --retry 3 https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip -o "$RUNNER_TEMP/xcodegen.zip"
           echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 -c
           unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
@@ -264,6 +264,8 @@ jobs:
       - name: Format, lint and test Rust
         if: runner.os == 'Linux'
         working-directory: web/apps/studio/src-tauri
+        env:
+          CARGO_PROFILE_DEV_DEBUG: '0'
         run: |
           cargo fmt --all -- --check
           cargo clippy --locked --all-targets -- -D warnings

@@ -982,8 +982,8 @@
     "hr": "Izvezeno %@-ported.bin — primijenjeno %lld izmijenjenih mapa u načinu %@.",
     "hu": "%@-ported.bin exportálva — %lld módosított térkép alkalmazva %@ módban.",
     "it": "Esportato %@-ported.bin — applicate %lld mappe modificate in modalità %@.",
-    "ja": "%@-ported.bin をエクスポート — %@ モードで %lld 個の変更マップを適用しました。",
-    "ko": "%@-ported.bin 내보내기 완료 — %@ 모드로 수정된 맵 %lld개 적용됨.",
+    "ja": "%1$@-ported.bin をエクスポート — %3$@ モードで %2$lld 個の変更マップを適用しました。",
+    "ko": "%1$@-ported.bin 내보내기 완료 — %3$@ 모드로 수정된 맵 %2$lld개 적용됨.",
     "nl": "%@-ported.bin geëxporteerd — %lld gewijzigde map(pen) toegepast in modus %@.",
     "pl": "Wyeksportowano %@-ported.bin — zastosowano %lld zmodyfikowanych map w trybie %@.",
     "pt": "Exportado %@-ported.bin — aplicados %lld mapa(s) modificado(s) no modo %@.",
@@ -993,10 +993,10 @@
     "sq": "U eksportua %@-ported.bin — u aplikuan %lld harta të modifikuara me modalitetin %@.",
     "sr": "Izvezeno %@-ported.bin — primenjeno %lld izmenjenih mapa u režimu %@.",
     "sv": "Exporterade %@-ported.bin — tillämpade %lld ändrade mappar med läge %@.",
-    "tr": "%@-ported.bin dışa aktarıldı — %@ moduyla %lld değiştirilmiş harita uygulandı.",
+    "tr": "%1$@-ported.bin dışa aktarıldı — %3$@ moduyla %2$lld değiştirilmiş harita uygulandı.",
     "uk": "Експортовано %@-ported.bin — застосовано %lld змінених карт у режимі %@.",
-    "zh-Hans": "已导出 %@-ported.bin — 已使用 %@ 模式应用 %lld 个修改后的图谱。",
-    "zh-Hant": "已匯出 %@-ported.bin — 已使用 %@ 模式套用 %lld 個修改後的圖譜。"
+    "zh-Hans": "已导出 %1$@-ported.bin — 已使用 %3$@ 模式应用 %2$lld 个修改后的图谱。",
+    "zh-Hant": "已匯出 %1$@-ported.bin — 已使用 %3$@ 模式套用 %2$lld 個修改後的圖譜。"
   },
   "Exported %@-ported.xdf (%lld items).": {
     "bg": "Експортирано %@-ported.xdf (%lld елемента).",
