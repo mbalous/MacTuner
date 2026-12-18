@@ -10,19 +10,18 @@ enum DefinitionExporter {
             "Name;IdName;FolderName;Type;Columns;Rows;DataOrg;Fieldvalues.StartAddr;Fieldvalues.Factor;Fieldvalues.Offset;Fieldvalues.Unit;Fieldvalues.bSigned;Fieldvalues.bLowFirst;AxisX.DataAddr;AxisX.DataOrg;AxisX.Factor;AxisX.Offset;AxisX.Unit;AxisY.DataAddr;AxisY.DataOrg;AxisY.Factor;AxisY.Offset;AxisY.Unit"
         ]
         for item in def.items {
-            let folder = item.categories.first.flatMap { def.categories[$0] } ?? ""
+            let folder: String
+            if let category = item.categories.first {
+                folder = def.categories[category] ?? ""
+            } else {
+                folder = ""
+            }
             let typeStr: String = {
                 if !item.isTable { return "eEinzel" }
                 return (item.data.rows <= 1 || item.data.cols <= 1) ? "eZweiD" : "eDreiD"
             }()
             let (f, off) = linearFactorOffset(item.scaling)
             let dataOrg = winOLSOrg(item.data)
-            let xAddr = item.xAxis?.layout.map { String(format: "$%X", $0.address) } ?? ""
-            let xOrg = item.xAxis?.layout.map { winOLSOrg($0) } ?? ""
-            let (xf, xoff) = linearFactorOffset(item.xAxis?.scaling ?? .identity)
-            let yAddr = item.yAxis?.layout.map { String(format: "$%X", $0.address) } ?? ""
-            let yOrg = item.yAxis?.layout.map { winOLSOrg($0) } ?? ""
-            let (yf, yoff) = linearFactorOffset(item.yAxis?.scaling ?? .identity)
 
             let cols: [String] = [
                 csvEsc(item.title),
@@ -38,12 +37,22 @@ enum DefinitionExporter {
                 csvEsc(item.scaling.units),
                 item.data.signed ? "1" : "0",
                 item.data.lsbFirst ? "1" : "0",
-                xAddr, xOrg, fmtNum(xf), fmtNum(xoff), csvEsc(item.xAxis?.scaling.units ?? ""),
-                yAddr, yOrg, fmtNum(yf), fmtNum(yoff), csvEsc(item.yAxis?.scaling.units ?? ""),
             ]
-            lines.append(cols.joined(separator: ";"))
+            lines.append((cols + winOLSAxisFields(item.xAxis) + winOLSAxisFields(item.yAxis)).joined(separator: ";"))
         }
         return lines.joined(separator: "\r\n") + "\r\n"
+    }
+
+    private static func winOLSAxisFields(_ axis: Axis?) -> [String] {
+        guard let axis else { return ["", "", fmtNum(1), fmtNum(0), ""] }
+        let (factor, offset) = linearFactorOffset(axis.scaling)
+        var address = ""
+        var organization = ""
+        if let layout = axis.layout {
+            address = String(format: "$%X", layout.address)
+            organization = winOLSOrg(layout)
+        }
+        return [address, organization, fmtNum(factor), fmtNum(offset), csvEsc(axis.scaling.units)]
     }
 
     // MARK: ASAP2 A2L
