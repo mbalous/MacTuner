@@ -203,7 +203,7 @@ jobs:
     name: iPad Simulator build
     needs: hygiene
     if: needs.hygiene.outputs.docs_only == 'false'
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 12
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.5.app/Contents/Developer
@@ -221,7 +221,7 @@ jobs:
         run: |
           xcodegen generate --spec iPad/project.yml --project iPad
           xcodebuild -project iPad/MacTunerPad.xcodeproj -scheme MacTunerPad \
-            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+            -destination 'generic/platform=iOS Simulator' ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build
 
   desktop:
     name: Tauri ${{ matrix.platform }}
