@@ -38,8 +38,14 @@ jobs:
       - id: scope
         name: Determine what needs to run
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-        run: python3 scripts/ci/validate-repository.py --scope "$BASE" >> "$GITHUB_OUTPUT"
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          base=''
+          if [[ "$EVENT_NAME" == pull_request ]]; then
+            # The checked-out merge commit's first parent is the exact base used for this run.
+            base=$(git rev-parse HEAD^1)
+          fi
+          python3 scripts/ci/validate-repository.py --scope "$base" >> "$GITHUB_OUTPUT"
       - run: python3 scripts/ci/validate-repository.py
       - name: Install workflow and shell validators
         run: |
