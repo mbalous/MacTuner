@@ -121,7 +121,8 @@ struct Axis {
     var scaling: Scaling
 
     /// Axis values stored in the bin; nil for label or index axes.
-    var layout: DataLayout? {
+    // Keep this accessor out of the Swift 6.3.2 caller's ownership optimization.
+    @inline(never) var layout: DataLayout? {
         if case .data(let l) = source { return l }
         return nil
     }
